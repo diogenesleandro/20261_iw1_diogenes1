@@ -72,7 +72,7 @@ $(document).on("click", ".excluir", function() {
       <div class="modal-content">
         <div class="modal-header">
           <button type="button" class="close" data-dismiss="modal">&times;</button>
-          <h4 class="modal-title">Modal Header</h4>
+          <h4 class="modal-title">Cadastrar Pais</h4>
         </div>
         <div class="modal-body">
           <div class="form-group">   
@@ -96,7 +96,36 @@ $(document).on("click", ".excluir", function() {
     </div>
 </div>
 
-
+         <div class="modal fade" id="ModalEdit" role="dialog">
+    <div class="modal-dialog">
+    
+      <!-- Modal content-->
+      <div class="modal-content">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal">&times;</button>
+          <h4 class="modal-title">Editar País</h4>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">   
+      <label for="usr">Nome:</label>
+      <input type="text" class="form-control" id="name">
+    </div>
+    <div class="form-group">
+      <label for="usr">Distrito:</label>
+      <input type="text" class="form-control" id="district">
+    </div>
+    <div class="form-group">
+      <label for="usr">População:</label>
+      <input type="text" class="form-control" id="population">
+    </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" data-dismiss="modal" id="gravar">Gravar</button>
+        </div>
+      </div>
+      
+    </div>
+</div>
 
     <div id="resultado" class="p-5">
 
