@@ -10,7 +10,7 @@ while ($row = $stmt->fetch()) {
     "</td><td>".
     "<button class='excluir btn btn-danger btn-lg' id=".$row['ID'].">excluir</button>".
     "<button class='editar btn btn-warning btn-lg' id=".$row['ID'].
-    " data-toggle='modal' data-target='#ModalEdit' style='margin:10px;'>editar</button></td></tr>";
+    " style='margin:10px;'>editar</button></td></tr>";
 }
 $resposta.="</table>";
 echo $resposta;

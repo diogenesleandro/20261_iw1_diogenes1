@@ -10,6 +10,7 @@
     include 'consulta.php';
     ?>
     <script>
+      var id;
     $(function() {
     // Evento de Gravação (Inserir)
     $("#gravar").on("click", function() {
@@ -35,12 +36,35 @@
             console.log("completou gravação");
         });
     });
-
+    $("#gravar_edit").on("click", function() {
+        var nome = $('#name_edit').val();
+        var distrito = $('#district_edit').val();
+        var populacao = $('#population_edit').val();
+        
+        $.ajax({
+            url: "edita.php",
+            type: "POST",
+            // Utilizando formato de objeto para o data (mais limpo e seguro contra caracteres especiais)
+            data: {
+                id:id,
+                nome: nome,
+                distrito: distrito,
+                populacao: populacao
+            },
+            dataType: "html"
+        }).done(function(resposta) {
+            $("#resultado").html(resposta);
+        }).fail(function(jqXHR, textStatus) {
+            $("#resultado").html("Request failed: " + textStatus);
+        }).always(function() {
+            console.log("completou gravação");
+        });
+    });
     // Evento de Exclusão usando Delegação de Eventos (.on)
     // Essencial para funcionar com elementos gerados dinamicamente via AJAX
 // Evento de Exclusão Corrigido com Delegação de Eventos
 $(document).on("click", ".excluir", function() {
-    var id = $(this).attr("id");
+    id = $(this).attr("id");
    if(confirm("Deseja excluir essa cidade realmente")){
     $.ajax({
         url: "apaga.php",
@@ -57,6 +81,30 @@ $(document).on("click", ".excluir", function() {
 
    }
 
+});
+
+$(document).on("click", ".editar", function() {
+    id = $(this).attr("id");
+    
+    $.ajax({
+        url: "consulta_edit.php",
+        type: "POST",
+        data: { id: id },
+        dataType: "json"
+    }).done(function(resposta) {
+        // Preenche os campos do formulário
+        $("#name_edit").val(resposta.nome);
+        $("#district_edit").val(resposta.distrito);
+        $("#population_edit").val(resposta.populacao);
+        
+        // ADICIONE ESTA LINHA: Abre o modal de edição na tela
+        $("#ModalEdit").modal("show");
+        
+    }).fail(function(jqXHR, textStatus) {
+        $("#resultado").html("Request failed: " + textStatus);
+    }).always(function() {
+        console.log("completou busca de edição");
+    });
 });
 });
 </script>
@@ -108,19 +156,19 @@ $(document).on("click", ".excluir", function() {
         <div class="modal-body">
           <div class="form-group">   
       <label for="usr">Nome:</label>
-      <input type="text" class="form-control" id="name">
+      <input type="text" class="form-control" id="name_edit">
     </div>
     <div class="form-group">
       <label for="usr">Distrito:</label>
-      <input type="text" class="form-control" id="district">
+      <input type="text" class="form-control" id="district_edit">
     </div>
     <div class="form-group">
       <label for="usr">População:</label>
-      <input type="text" class="form-control" id="population">
+      <input type="text" class="form-control" id="population_edit">
     </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-default" data-dismiss="modal" id="gravar">Gravar</button>
+          <button type="button" class="btn btn-default" data-dismiss="modal" id="gravar_edit">Gravar</button>
         </div>
       </div>
       
